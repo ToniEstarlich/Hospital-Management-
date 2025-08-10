@@ -1,0 +1,43 @@
+﻿
+@model IEnumerable<HospitalManagement.Models.Patient>
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h1>Patients</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add New Patient</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@(ViewData["NameSortParm"])">
+                    @Html.DisplayNameFor(model => model.First().FullName)
+                </a>
+            </th>
+            <th>@Html.DisplayNameFor((HospitalManagement.Models.Patient p) => p.DateOfBirth)</th>
+            <th>@Html.DisplayNameFor((HospitalManagement.Models.Patient p) => p.Phone)</th>
+            <th>@Html.DisplayNameFor((HospitalManagement.Models.Patient p) => p.Address)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model)
+        {
+            <tr>
+                <td>@patient.FullName</td>
+                <td>@patient.DateOfBirth.ToShortDateString()</td>
+                <td>@patient.Phone</td>
+                <td>@patient.Address</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@patient.Id">Details</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@patient.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@patient.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
